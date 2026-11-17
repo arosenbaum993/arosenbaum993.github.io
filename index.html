@@ -105,6 +105,8 @@ main .wrap{padding-block:26px 56px}
 .credit{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);font-size:.78rem;color:var(--muted);display:flex;align-items:center;gap:6px}
 .credit b{color:var(--ink)}
 .lock{font-size:.72rem;font-weight:700;color:var(--red)}
+.tag.new{background:var(--gold);color:#151722}
+.sync{font-size:.8rem}
 /* Hover preview: full description slides up over the card */
 .peek{position:absolute;inset:0;background:var(--surface);border-top:5px solid var(--c);padding:16px;display:flex;flex-direction:column;gap:8px;overflow:auto;transform:translateY(101%);transition:transform .22s ease-out;pointer-events:none}
 .peek-k{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
@@ -188,7 +190,7 @@ footer .wrap{padding-block:22px;display:flex;justify-content:space-between;gap:1
   </div>
 </main>
 
-<footer><div class="wrap"><span>All tools designed and built by Alicia Rosenbaum, Instructional Coach, McIntosh County Schools.</span><span>Aligned to the Georgia Standards of Excellence</span></div></footer>
+<footer><div class="wrap"><span>All tools designed and built by Alicia Rosenbaum, Instructional Coach, McIntosh County Schools.</span><span>Aligned to the Georgia Standards of Excellence · <span class="sync" id="sync">Checking GitHub for new tools…</span></span></div></footer>
 
 <div class="scrim" id="scrim" hidden></div>
 
@@ -262,6 +264,11 @@ const TOOLS = [
  {n:"MCSS Coaching Resource Hub", g:[6,7,8,9,10,11,12], s:"All Subjects", t:"Coaching & Leadership", d:"6-12 coaching hub organized by backward design stage: desired results, evidence, and learning plan. Filter by grade and subject to pull standards, Milestones-aligned tasks, rubrics, texts, and organizers.", u:PG+"mcss-resource-hub/", r:GH+"mcss-resource-hub", f:["Backward design","Resource library"]},
  {n:"Instructional Walkthrough", g:ALL, s:"All Subjects", t:"Coaching & Leadership", d:"Walkthrough form for classroom visits: high-impact strategies, student engagement counts, timestamped low-inference evidence, strengths, one high-leverage next step, and coaching cycle linkage. Records save on the observer's device.", u:PG+"walkthrough-data/", r:GH+"walkthrough-data", f:["Low-inference evidence","Coaching cycles"]},
  {n:"MCSS Organizational Chart", g:ALL, s:"All Subjects", t:"Coaching & Leadership", d:"FY 2026-27 district organizational chart with vacancy tracking and a linked job description manual.", u:PG+"orgchart/", r:GH+"orgchart", f:["Job descriptions"]},
+ {n:"Algebra C&C EOC Study Guide", g:[9], s:"Math", t:"Study Guide", d:"Domain-by-domain study guide for the Algebra: Concepts & Connections EOC: key ideas, worked examples, common traps, and practice items for each of the five domains.", u:PG+"2026-27-algebra-cc-study-guide/", r:GH+"2026-27-algebra-cc-study-guide", f:["Worked examples","Common traps"]},
+ {n:"Slope: Algebra EOC Study Buddy", g:[9], s:"Math", t:"Study Guide", d:"AI study buddy that helps students think through Algebra and prepare for the Milestones EOC, with a math symbol keypad. Students join with a class word; no names or logins.", u:PG+"slopetutor/", r:GH+"slopetutor", f:["AI tutor","No logins"]},
+ {n:"Rev: US History EOC Study Buddy", g:[11], s:"Social Studies", t:"Study Guide", d:"AI study buddy that helps students think through U.S. History and prepare for the Milestones EOC. Students join with a class word; no names or logins.", u:PG+"revtutor/", r:GH+"revtutor", f:["AI tutor","No logins"]},
+ {n:"Multiplication Sprint", g:[6,7,8], s:"Math", t:"Game", d:"Racing game for multiplication fact fluency.", u:PG+"ms-multiplication-raceway/", r:GH+"ms-multiplication-raceway", f:["Fact fluency"]},
+ {n:"Grade 8 Science Practice Assessment", g:[8], s:"Science", t:"Review & Practice", d:"Practice quizzes from the Grade 8 matter test bank.", u:PG+"Matter-test-bank/", r:GH+"Matter-test-bank", f:["Matter"]},
  {n:"MCA Curriculum Map Dashboard", g:[9,10,11,12], s:"All Subjects", t:"Coaching & Leadership", d:"Instructional coaching overview of MCA unit planning: units posted, assessments shared, Test Talks completed, pacing against planned dates, and upcoming tests by teacher.", staff:true, f:["Pacing","Test Talk"]},
 ];
 
@@ -284,7 +291,7 @@ const ICONS = {
  "Teacher Tool":'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'
 };
 const icon = (t,size=24)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[t]||ICONS["Unit Assessment"]}</svg>`;
-const gradeLabel = g => g.length===11 ? "All" : g.length>1 ? `${g[0]}–${g[g.length-1]}` : String(g[0]);
+const gradeLabel = g => !g.length ? "—" : g.length===11 ? "All" : g.length>1 ? `${g[0]}–${g[g.length-1]}` : String(g[0]);
 const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const colorVars = s => `--c:var(${SUBJ[s].c});--soft:var(${SUBJ[s].soft})`;
 
@@ -292,8 +299,11 @@ const state = {q:"", grade:"all", subj:new Set(), type:new Set()};
 const $ = id => document.getElementById(id);
 
 // meta line
+function renderMeta(){
 const subjCount = new Set(TOOLS.map(t=>t.s).filter(s=>s!=="All Subjects")).size;
 $("meta").innerHTML = `<span><i>${TOOLS.length}</i> tools</span><span>Grades <i>2–12</i></span><span><i>${subjCount}</i> content areas</span><span>Built in <i>MCSS</i></span>`;
+}
+renderMeta();
 
 // grade select
 $("grade").innerHTML = `<option value="all">All grades</option>`+[2,3,4,5,6,7,8,9,10,11,12].map(g=>`<option value="${g}">Grade ${g}</option>`).join("");
@@ -332,13 +342,13 @@ function render(){
     <button class="card" type="button" data-i="${TOOLS.indexOf(t)}" style="${colorVars(t.s)}">
       <div class="top"><div class="ico">${icon(t.t)}</div><div class="grade"><small>Grade</small>${gradeLabel(t.g)}</div></div>
       <div class="body">
-        <div class="tags"><span class="tag subj">${esc(t.s)}</span><span class="tag">${esc(t.t)}</span>${t.staff?'<span class="tag lock">Staff only</span>':''}</div>
+        <div class="tags"><span class="tag subj">${esc(t.s)}</span><span class="tag">${esc(t.t)}</span>${t.staff?'<span class="tag lock">Staff only</span>':''}${t.isNew?'<span class="tag new">New</span>':''}</div>
         <h3>${esc(t.n)}</h3>
         <p>${esc(t.d)}</p>
         <div class="credit">Created by <b>Alicia Rosenbaum</b></div>
       </div>
       <div class="peek" aria-hidden="true">
-        <div class="peek-k">${esc(t.s)} · ${t.g.length===11?"All grades":"Grade "+gradeLabel(t.g)}</div>
+        <div class="peek-k">${esc(t.s)} · ${!t.g.length?"Grade not set":t.g.length===11?"All grades":"Grade "+gradeLabel(t.g)}</div>
         <div class="peek-t">${esc(t.n)}</div>
         <div class="peek-d">${esc(t.d)}</div>
         ${t.f?`<div class="peek-f">${t.f.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}
@@ -367,7 +377,7 @@ function openSheet(i,from){
       <button class="close" id="x" type="button" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div class="content">
       <p class="desc">${esc(t.d)}</p>
-      <dl><dt>Grade</dt><dd>${t.g.length===11?"All grades":"Grade "+gradeLabel(t.g)}</dd><dt>Content</dt><dd>${esc(t.s)}</dd><dt>Type</dt><dd>${esc(t.t)}</dd></dl>
+      <dl><dt>Grade</dt><dd>${!t.g.length?"Not set yet":t.g.length===11?"All grades":"Grade "+gradeLabel(t.g)}</dd><dt>Content</dt><dd>${esc(t.s)}</dd><dt>Type</dt><dd>${esc(t.t)}</dd></dl>
       ${t.f?`<div class="feats">${t.f.map(x=>`<span class="feat">${esc(x)}</span>`).join("")}</div>`:""}
       ${links.length?`<div class="actions">${links.join("")}</div>`:""}
       ${t.staff?`<p class="note">This tool shows student or staff records, so it is shared with MCSS staff directly instead of through a public link. Contact Alicia Rosenbaum for access.</p>`:""}
@@ -381,6 +391,95 @@ $("scrim").addEventListener("click",e=>{ if(e.target.id==="scrim") closeSheet();
 document.addEventListener("keydown",e=>{ if(e.key==="Escape" && !$("scrim").hidden) closeSheet(); });
 
 render();
+
+// ---------- Live sync with GitHub ----------
+// Any repo with GitHub Pages turned on shows up here automatically.
+// To control its card, edit the repo's "About" box on GitHub:
+//   Description -> card text.  Website -> link (optional).
+//   Topics -> grade-8, math, simulation, etc. (see TOPIC_* below).  Add the topic "hide" to keep a repo off the page.
+const OWNER = "arosenbaum993";
+// Repos left off on purpose (older versions, support files). Add a name here, or give the repo the topic "hide".
+const HIDE = new Set(["arosenbaum993.github.io","assets","index.html","american-revolution-sim","5th-math-eog-sim","correct6thgrademock-sim","ELA-RESOURCE-BANK","GR6-ELA-Resource-Bank","2627curriculummapdashboard","cytobiologytutor","biologyremediatiom2026","grade-3-writing"].map(x=>x.toLowerCase()));
+const TOPIC_SUBJ = {"ela":"ELA","reading":"ELA","writing":"ELA","math":"Math","algebra":"Math","science":"Science","biology":"Science","social-studies":"Social Studies","history":"Social Studies","life-skills":"Life & Digital Skills","digital-skills":"Life & Digital Skills","keyboarding":"Life & Digital Skills","all-subjects":"All Subjects"};
+const TOPIC_TYPE = {"simulation":"Milestones Simulation","milestones":"Milestones Simulation","benchmark":"Benchmark & Diagnostic","diagnostic":"Benchmark & Diagnostic","pre-post":"Benchmark & Diagnostic","study-guide":"Study Guide","tutor":"Study Guide","review":"Review & Practice","practice":"Review & Practice","unit-test":"Unit Assessment","assessment":"Unit Assessment","game":"Game","activity":"Classroom Activity","curriculum":"Curriculum & Planning","teacher-tool":"Teacher Tool","coaching":"Coaching & Leadership"};
+const NEW_DAYS = 30, CACHE_KEY = "rtt-gh-repos-v1", CACHE_MS = 6*60*60*1000;
+
+const repoOf = t => { const m=(t.r||t.u||"").match(/arosenbaum993(?:\.github\.io)?\/([^/?#]+)/i); return m?m[1].toLowerCase():null; };
+const KNOWN = new Set(TOOLS.map(repoOf).filter(Boolean));
+
+function guessGrades(text, topics){
+  const g=new Set();
+  topics.forEach(tp=>{ let m=tp.match(/^grades?-(\d+)(?:-(\d+))?$/); if(m){const a=+m[1],b=+(m[2]||m[1]);for(let i=a;i<=b;i++)g.add(i);} if(/^(all-grades|k-12|k12)$/.test(tp)) ALL.forEach(i=>g.add(i)); if(tp==="high-school")[9,10,11,12].forEach(i=>g.add(i)); if(tp==="middle-school")[6,7,8].forEach(i=>g.add(i)); });
+  if(!g.size){
+    const s=text.toLowerCase();
+    let m=s.match(/\b(\d{1,2})(?:st|nd|rd|th)\s*grade|\bgrade\s*(\d{1,2})\b|\bgr\s*(\d{1,2})\b/);
+    if(m){ const n=+(m[1]||m[2]||m[3]); if(n>=2&&n<=12) g.add(n); }
+    else if(/algebra|geometry/.test(s)) g.add(9);
+    else if(/biology/.test(s)){g.add(9);g.add(10);}
+    else if(/us history|u\.s\. history|\bush\b/.test(s)) g.add(11);
+    else if(/lit\s*&?\s*comp/.test(s)) g.add(10);
+    else if(/\bms\b|middle school/.test(s)) [6,7,8].forEach(i=>g.add(i));
+  }
+  return [...g].filter(n=>n>=2&&n<=12).sort((a,b)=>a-b);
+}
+function guessFrom(map, topics, text, rules, fallback){
+  for(const tp of topics) if(map[tp]) return map[tp];
+  const s=text.toLowerCase();
+  for(const [re,val] of rules) if(re.test(s)) return val;
+  return fallback;
+}
+const SUBJ_RULES=[[/math|algebra|geometry|multiplication|fraction/,"Math"],[/science|biology|matter|chemistry|physic/,"Science"],[/history|georgia studies|civics|econ|\bush\b|social studies/,"Social Studies"],[/\bela\b|writing|reading|literature|lit\s*&?\s*comp|grammar|vocab/,"ELA"],[/typing|keyboard|digital|life skills/,"Life & Digital Skills"]];
+const TYPE_RULES=[[/study guide|study buddy|tutor/,"Study Guide"],[/benchmark|diagnostic|pre.?post|pretest/,"Benchmark & Diagnostic"],[/\bsim\b|simulation|eog|eoc/,"Milestones Simulation"],[/game|race|raceway|sprint|carnival/,"Game"],[/quiz|review|practice|test bank/,"Review & Practice"],[/unit test|exam|assessment/,"Unit Assessment"],[/curriculum|pacing|map/,"Curriculum & Planning"],[/dashboard|results|teacher/,"Teacher Tool"]];
+const pretty = n => n.replace(/[-_]+/g," ").replace(/\.html?$/i,"").replace(/\b\w/g,c=>c.toUpperCase()).trim();
+
+async function pageInfo(url){
+  // Tool pages live on the same site as this dashboard, so their <title> can be read directly.
+  try{
+    const r=await fetch(url,{cache:"no-store"}); if(!r.ok) return {};
+    const doc=new DOMParser().parseFromString(await r.text(),"text/html");
+    const md=doc.querySelector('meta[name="description"]');
+    return {title:(doc.title||"").replace(/\s*\|\s*/," : ").replace(" : ",": ").trim(), desc:md?md.content.trim():"", text:(doc.body?doc.body.textContent:"").slice(0,2000)};
+  }catch(e){ return {}; }
+}
+
+async function loadRepos(){
+  try{ const c=JSON.parse(localStorage.getItem(CACHE_KEY)||"null"); if(c && Date.now()-c.at<CACHE_MS) return {repos:c.repos, at:c.at}; }catch(e){}
+  let repos=[];
+  for(let page=1; page<=5; page++){
+    const r=await fetch(`https://api.github.com/users/${OWNER}/repos?per_page=100&page=${page}`,{headers:{Accept:"application/vnd.github+json"}});
+    if(!r.ok) throw new Error("GitHub "+r.status);
+    const batch=await r.json(); repos=repos.concat(batch.map(x=>({name:x.name,desc:x.description||"",home:x.homepage||"",topics:x.topics||[],pages:x.has_pages,fork:x.fork,archived:x.archived,created:x.created_at})));
+    if(batch.length<100) break;
+  }
+  const at=Date.now();
+  try{ localStorage.setItem(CACHE_KEY, JSON.stringify({at,repos})); }catch(e){}
+  return {repos, at};
+}
+
+async function syncGitHub(){
+  const el=$("sync");
+  try{
+    const {repos, at}=await loadRepos();
+    const fresh=repos.filter(x=>x.pages && !x.fork && !x.archived && !KNOWN.has(x.name.toLowerCase()) && !HIDE.has(x.name.toLowerCase()) && !x.topics.includes("hide"));
+    const added=await Promise.all(fresh.map(async x=>{
+      const url=x.home||`${PG}${x.name}/`;
+      const info=await pageInfo(url);
+      const text=[x.name,x.desc,info.title,info.desc,info.text].join(" ");
+      const isNew=Date.now()-new Date(x.created).getTime() < NEW_DAYS*864e5;
+      return {n:info.title||pretty(x.name), g:guessGrades(text,x.topics), s:guessFrom(TOPIC_SUBJ,x.topics,[x.name,x.desc,info.title].join(" "),SUBJ_RULES,"All Subjects"), t:guessFrom(TOPIC_TYPE,x.topics,[x.name,x.desc,info.title].join(" "),TYPE_RULES,"Classroom Activity"),
+        d:x.desc||info.desc||"Newly added on GitHub. Open it to take a look.", u:url, r:GH+x.name, f:x.topics.filter(tp=>!TOPIC_SUBJ[tp]&&!TOPIC_TYPE[tp]&&!/^grades?-|^(all-grades|k-12|k12|high-school|middle-school)$/.test(tp)).slice(0,4).map(pretty), isNew, created:x.created, auto:true};
+    }));
+    added.sort((a,b)=>b.created.localeCompare(a.created));
+    // Brand-new tools go to the top; older auto-found ones go at the end.
+    TOOLS.unshift(...added.filter(t=>t.isNew)); TOOLS.push(...added.filter(t=>!t.isNew));
+    const mins=Math.round((Date.now()-at)/60000);
+    el.textContent = `Synced with GitHub ${mins<1?"just now":mins<60?mins+" min ago":Math.round(mins/60)+" hr ago"}`;
+    if(added.length){ renderMeta(); render(); }
+  }catch(e){
+    el.textContent = "Showing saved list (GitHub not reachable right now)";
+  }
+}
+syncGitHub();
 </script>
 </body>
 </html>
