@@ -261,17 +261,13 @@ const TOOLS = [
  {n:"Algebra Warmup Hub", g:[9], s:"Math", t:"Teacher Tool", d:"Everything for the 10-minute daily Algebra warmup in 9th grade Geometry: the Day 1 diagnostic, six slide decks, an item bank, reference materials, checklists, and a live data dashboard.", u:PG+"geometrydashboard/", r:GH+"geometrydashboard", f:["Slide decks","Item bank","Live data"]},
  {n:"GSE Unit Plan Alignment Checker", g:ALL, s:"All Subjects", t:"Coaching & Leadership", d:"Teachers upload or paste a unit plan and get an alignment report against the Georgia Standards of Excellence, logged to their coaching record.", u:PG+"teacher-unit-feedback/", r:GH+"teacher-unit-feedback", f:["GSE alignment","Coaching record"]},
  {n:"MCSS Coaching Resource Hub", g:[6,7,8,9,10,11,12], s:"All Subjects", t:"Coaching & Leadership", d:"6-12 coaching hub organized by backward design stage: desired results, evidence, and learning plan. Filter by grade and subject to pull standards, Milestones-aligned tasks, rubrics, texts, and organizers.", u:PG+"mcss-resource-hub/", r:GH+"mcss-resource-hub", f:["Backward design","Resource library"]},
- {n:"Instructional Walkthrough", g:ALL, s:"All Subjects", t:"Coaching & Leadership", d:"Walkthrough form for classroom visits: high-impact strategies, student engagement counts, timestamped low-inference evidence, strengths, one high-leverage next step, and coaching cycle linkage. Records save on the observer's device.", u:PG+"walkthrough-data/", r:GH+"walkthrough-data", f:["Low-inference evidence","Coaching cycles"]},
- {n:"MCSS Organizational Chart", g:ALL, s:"All Subjects", t:"Coaching & Leadership", d:"FY 2026-27 district organizational chart with vacancy tracking and a linked job description manual.", u:PG+"orgchart/", r:GH+"orgchart", f:["Job descriptions"]},
  {n:"Algebra C&C EOC Study Guide", g:[9], s:"Math", t:"Study Guide", d:"Domain-by-domain study guide for the Algebra: Concepts & Connections EOC: key ideas, worked examples, common traps, and practice items for each of the five domains.", u:PG+"2026-27-algebra-cc-study-guide/", r:GH+"2026-27-algebra-cc-study-guide", f:["Worked examples","Common traps"]},
  {n:"Slope: Algebra EOC Study Buddy", g:[9], s:"Math", t:"Study Guide", d:"AI study buddy that helps students think through Algebra and prepare for the Milestones EOC, with a math symbol keypad. Students join with a class word; no names or logins.", u:PG+"slopetutor/", r:GH+"slopetutor", f:["AI tutor","No logins"]},
  {n:"Rev: US History EOC Study Buddy", g:[11], s:"Social Studies", t:"Study Guide", d:"AI study buddy that helps students think through U.S. History and prepare for the Milestones EOC. Students join with a class word; no names or logins.", u:PG+"revtutor/", r:GH+"revtutor", f:["AI tutor","No logins"]},
- {n:"Multiplication Sprint", g:[6,7,8], s:"Math", t:"Game", d:"Racing game for multiplication fact fluency.", u:PG+"ms-multiplication-raceway/", r:GH+"ms-multiplication-raceway", f:["Fact fluency"]},
  {n:"Grade 8 Science Practice Assessment", g:[8], s:"Science", t:"Review & Practice", d:"Practice quizzes from the Grade 8 matter test bank.", u:PG+"Matter-test-bank/teacher.html", r:GH+"Matter-test-bank", f:["Matter"]},
  {n:"Grade 8 Physical Science Study Guide", g:[8], s:"Science", t:"Study Guide", d:"Self-scoring Milestones study guide: 69 questions, 3 for every element S8P1a to S8P5c, with Key Ideas for each domain. Scores go to a Sheet that shows who needs help on each element.", u:PG+"grade8-science-study-guide/", r:GH+"grade8-science-study-guide", f:["Milestones review","Element scores"]},
  {n:"Grade 8 Science Midterm Benchmark", g:[8], s:"Science", t:"Benchmark & Diagnostic", d:"Fixed-form January benchmark: 35 questions over Matter, Energy, Waves, and Electricity and Magnetism (Motion and Force left out). Results by domain and standard. Opens the teacher page, where you make the student link.", u:PG+"grade8-science-midterm/teacher.html", r:GH+"grade8-science-midterm", f:["S8P1","S8P2","S8P4","S8P5"]},
  {n:"Grade 8 Motion and Force Quiz Bank", g:[8], s:"Science", t:"Unit Assessment", d:"72 Milestones-style questions for Unit 6 (S8P3) with ready-made quizzes every two weeks and a unit test. Opens the teacher page, where you build the quiz and make the student link.", u:PG+"motion-force-test-bank/teacher.html", r:GH+"motion-force-test-bank", f:["S8P3","Quiz bank"]},
- {n:"MCA Curriculum Map Dashboard", g:[9,10,11,12], s:"All Subjects", t:"Coaching & Leadership", d:"Instructional coaching overview of MCA unit planning: units posted, assessments shared, Test Talks completed, pacing against planned dates, and upcoming tests by teacher.", staff:true, f:["Pacing","Test Talk"]},
 ];
 
 const SUBJ = {
@@ -395,13 +391,14 @@ document.addEventListener("keydown",e=>{ if(e.key==="Escape" && !$("scrim").hidd
 render();
 
 // ---------- Live sync with GitHub ----------
-// Any repo with GitHub Pages turned on shows up here automatically.
+// OPT-IN: a repo shows up here automatically only if GitHub Pages is on AND it has the topic "dashboard".
+// Everything else must be written into TOOLS above.
 // To control its card, edit the repo's "About" box on GitHub:
 //   Description -> card text.  Website -> link (optional).
 //   Topics -> grade-8, math, simulation, etc. (see TOPIC_* below).  Add the topic "hide" to keep a repo off the page.
 const OWNER = "arosenbaum993";
 // Repos left off on purpose (older versions, support files). Add a name here, or give the repo the topic "hide".
-const HIDE = new Set(["arosenbaum993.github.io","curriculumdashboard","assets","index.html","american-revolution-sim","5th-math-eog-sim","correct6thgrademock-sim","ELA-RESOURCE-BANK","GR6-ELA-Resource-Bank","2627curriculummapdashboard","cytobiologytutor","biologyremediatiom2026","grade-3-writing"].map(x=>x.toLowerCase()));
+const HIDE = new Set(["arosenbaum993.github.io","curriculumdashboard","walkthrough-data","orgchart","ms-multiplication-raceway","mcss-25-26-milestones","mcss-25-26-ela_results","mcss_ela_milestones_202526","assets","index.html","american-revolution-sim","5th-math-eog-sim","correct6thgrademock-sim","ELA-RESOURCE-BANK","GR6-ELA-Resource-Bank","2627curriculummapdashboard","cytobiologytutor","biologyremediatiom2026","grade-3-writing"].map(x=>x.toLowerCase()));
 const TOPIC_SUBJ = {"ela":"ELA","reading":"ELA","writing":"ELA","math":"Math","algebra":"Math","science":"Science","biology":"Science","social-studies":"Social Studies","history":"Social Studies","life-skills":"Life & Digital Skills","digital-skills":"Life & Digital Skills","keyboarding":"Life & Digital Skills","all-subjects":"All Subjects"};
 const TOPIC_TYPE = {"simulation":"Milestones Simulation","milestones":"Milestones Simulation","benchmark":"Benchmark & Diagnostic","diagnostic":"Benchmark & Diagnostic","pre-post":"Benchmark & Diagnostic","study-guide":"Study Guide","tutor":"Study Guide","review":"Review & Practice","practice":"Review & Practice","unit-test":"Unit Assessment","assessment":"Unit Assessment","game":"Game","activity":"Classroom Activity","curriculum":"Curriculum & Planning","teacher-tool":"Teacher Tool","coaching":"Coaching & Leadership"};
 const NEW_DAYS = 30, CACHE_KEY = "rtt-gh-repos-v1", CACHE_MS = 6*60*60*1000;
@@ -462,7 +459,7 @@ async function syncGitHub(){
   const el=$("sync");
   try{
     const {repos, at}=await loadRepos();
-    const fresh=repos.filter(x=>x.pages && !x.fork && !x.archived && !KNOWN.has(x.name.toLowerCase()) && !HIDE.has(x.name.toLowerCase()) && !x.topics.includes("hide"));
+    const fresh=repos.filter(x=>x.pages && !x.fork && !x.archived && x.topics.includes("dashboard") && !KNOWN.has(x.name.toLowerCase()) && !HIDE.has(x.name.toLowerCase()) && !x.topics.includes("hide"));
     const added=await Promise.all(fresh.map(async x=>{
       const url=x.home||`${PG}${x.name}/`;
       const info=await pageInfo(url);
