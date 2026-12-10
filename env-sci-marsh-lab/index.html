@@ -84,6 +84,41 @@ input[type=range]{width:100%;accent-color:var(--acc);min-height:44px}
 }
 @media(max-width:600px) { .scene { aspect-ratio:2.35; } }
 </style>
+
+<style>
+/* Coastal field guide */
+:root { --paper:#f7f4e9; --marsh-ink:#153c39; --marsh-gold:#d6a651; }
+body { background:var(--paper); }
+.hero {
+  background:radial-gradient(ellipse at 84% 12%,#286760 0%,transparent 51%),#102f2d;
+  padding-bottom:clamp(18px,3vw,38px);
+}
+.hero .top { align-items:center; }
+.hero h1 { max-width:19ch; line-height:.99; text-wrap:balance; }
+.hero .score { border:1px solid #5a8e80; box-shadow:0 12px 38px #091d1c55; }
+.scene {
+  margin-top:clamp(22px,4vw,42px); border:1px solid #679687;
+  border-radius:22px; box-shadow:0 18px 45px #071e1b77;
+}
+.nav { border-bottom:2px solid var(--marsh-gold); }
+.band { background:#f7f4e9; border-bottom:1px solid #d5ded2; }
+.band.alt { background:#e9f1ea; }
+.band h2 { color:var(--marsh-ink); max-width:28ch; }
+.band .tag { border-radius:4px; border-left:3px solid var(--marsh-gold); }
+#zoom .fig:has(#zoomSvg),#succession .fig:has(#sucScene) {
+  min-height:0!important;
+  background:linear-gradient(180deg,#93c8c5,#d6ede0 48%,#f4ddae 74%,#ab8a62);
+}
+#webFig {
+  background-color:#eff6ec;
+  background-image:linear-gradient(#5b938413 1px,transparent 1px),linear-gradient(90deg,#5b938413 1px,transparent 1px);
+  background-size:28px 28px;
+}
+#webSvg .node circle { filter:drop-shadow(0 3px 2px #23463e45); }
+#pyr { background:linear-gradient(#f5faf4,#dcebe1); }
+#pyr .pb { height:auto; min-height:52px; border:1px solid #102b3140; }
+.fig:has(#sucChart,#resChart) { box-shadow:0 4px 16px #183b3212; }
+</style>
 </head>
 <body>
 
@@ -115,7 +150,7 @@ input[type=range]{width:100%;accent-color:var(--acc);min-height:44px}
   <div class="scene" aria-hidden="true">
     <svg viewBox="0 0 1200 340" preserveAspectRatio="xMidYMid slice" preserveAspectRatio="xMidYMid slice">
       <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e98d54"/><stop offset=".55" stop-color="#f6c98a"/><stop offset="1" stop-color="#f8e6bd"/></linearGradient>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#548d8d"/><stop offset=".55" stop-color="#afd0b3"/><stop offset="1" stop-color="#f8e0a8"/></linearGradient>
         <linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b9aa0"/><stop offset="1" stop-color="#2d6468"/></linearGradient>
         <pattern id="blades" width="12" height="36" patternUnits="userSpaceOnUse"><path d="M3 36Q5 18 4 2M9 36Q8 16 11 4" stroke="#6a7b26" stroke-width="1.6" fill="none"/></pattern>
         <g id="oak"><ellipse cx="0" cy="0" rx="70" ry="30" fill="#2f4a2c"/><ellipse cx="-40" cy="8" rx="40" ry="20" fill="#26402a"/><ellipse cx="45" cy="6" rx="44" ry="22" fill="#2a452b"/></g>
@@ -123,8 +158,8 @@ input[type=range]{width:100%;accent-color:var(--acc);min-height:44px}
       <rect width="1200" height="340" fill="url(#sky)"/>
       <circle cx="880" cy="150" r="58" fill="#fff0c4" opacity=".9"/>
       <g opacity=".85"><use href="#oak" x="120" y="168"/><use href="#oak" x="300" y="176"/><use href="#oak" x="1040" y="170"/><use href="#oak" x="1150" y="178"/><rect x="0" y="176" width="1200" height="14" fill="#2a452b"/></g>
-      <path d="M0 186H1200V340H0Z" fill="#b89a3c"/>
-      <path d="M0 200C200 190 400 214 600 204S1000 196 1200 206V340H0Z" fill="#9aa13f"/>
+      <path d="M0 186H1200V340H0Z" fill="#9e7a3f"/>
+      <path d="M0 200C200 190 400 214 600 204S1000 196 1200 206V340H0Z" fill="#657f40"/>
       <path d="M0 200C200 190 400 214 600 204S1000 196 1200 206V340H0Z" fill="url(#blades)" opacity=".55"/>
       <path d="M-20 340C120 300 260 286 420 280S690 262 760 236 900 214 1220 222V250C960 246 860 262 800 286S560 314 460 320 200 330 120 340Z" fill="url(#wat)"/>
       <path d="M430 300l80-6M700 262l60-12M880 236l90-4" stroke="#cfe6e2" stroke-width="2" opacity=".6"/>
